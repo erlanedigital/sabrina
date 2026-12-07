@@ -725,9 +725,10 @@ footer{font-weight:500}
         if(r.bottom < -80 || r.top > vh + 80) return;
         var p = (vh - r.top) / (vh + r.height); // 0 ao entrar -> 1 ao sair
         p = Math.max(0, Math.min(1, p));
-        var scale = 1.26 - (0.22 * p);
-        var y = -6 + (12 * p);
-        img.style.transform = 'translateY(' + y.toFixed(2) + '%) scale(' + scale.toFixed(3) + ')';
+        var scale = 1.32 - (0.24 * p);
+        var x = -2.5 + (5.0 * p);
+        var y = -8 + (16 * p);
+        img.style.transform = 'translate3d(' + x.toFixed(2) + '%,' + y.toFixed(2) + '%,0) scale(' + scale.toFixed(3) + ')';
       });
       cineTick = false;
     }
