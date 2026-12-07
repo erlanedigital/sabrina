@@ -527,56 +527,63 @@ footer{font-weight:500}
             <button type="button" id="modeQuadros" aria-pressed="false">▦ Em quadros</button>
           </div>
         </div>
-        <div class="filters" role="group" aria-label="Filtrar vitrine">
+        <div class="filters" role="group" aria-label="Filtrar vitrine por categoria">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">Tudo</button>
           <button class="chip" type="button" data-filter="perfume" aria-pressed="false">Perfumes</button>
           <button class="chip" type="button" data-filter="maquiagem" aria-pressed="false">Maquiagem</button>
           <button class="chip" type="button" data-filter="kit" aria-pressed="false">Kits</button>
           <button class="chip" type="button" data-filter="lancamento" aria-pressed="false">Lançamento</button>
         </div>
+        <div class="filters" role="group" aria-label="Filtrar vitrine por marca">
+          <button class="chip brand-chip" type="button" data-brand-filter="all" aria-pressed="true">Todas as marcas</button>
+          <button class="chip brand-chip" type="button" data-brand-filter="oboticario" aria-pressed="false">O Boticário</button>
+          <button class="chip brand-chip" type="button" data-brand-filter="eudora" aria-pressed="false">Eudora</button>
+          <button class="chip brand-chip" type="button" data-brand-filter="qdb" aria-pressed="false">Quem disse Berenice?</button>
+          <button class="chip brand-chip" type="button" data-brand-filter="oui" aria-pressed="false">O.U.I</button>
+        </div>
         <button class="pause-btn" type="button" id="vitrinePause" aria-pressed="false">⏸ Pausar a vitrine</button>
       </div>
 
       <div class="carousel" id="vitrineCarousel">
         <div class="kit-track" id="kitTrack">
-        <article class="kit reveal" data-cat="kit perfume">
+        <article class="kit reveal" data-cat="kit perfume" data-brand="eudora">
           <div class="kit-img"><img src="assets/muse/media-05.jpg" alt="Frascos de perfume âmbar sobre mesa de madeira, com folhagem verde da floresta ao fundo"></div>
-          <div class="kit-body"><span class="kit-label">Kit · Destaque do perfil</span><h3>Kit Chic</h3><p>Um dos kits publicados pela Sabrina — uma seleção pensada para quem quer presentear (ou se presentear) com elegância.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit Chic">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Kit · Eudora</span><h3>Kit Chic</h3><p>Um dos kits publicados pela Sabrina — uma seleção pensada para quem quer presentear (ou se presentear) com elegância.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit Chic">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal d1" data-cat="lancamento perfume">
+        <article class="kit reveal d1" data-cat="lancamento perfume" data-brand="oboticario">
           <div class="kit-img"><img src="assets/muse/media-06.jpg" alt="Mão borrifando perfume âmbar, com a névoa dourada se espalhando no ar e folhagem verde ao fundo"></div>
-          <div class="kit-body"><span class="kit-label">Lançamento · Perfumaria</span><h3>Lançamento Flotatta</h3><p>Novidade de perfumaria publicada no perfil da Sabrina. Chegou lançamento, ela mostra por lá — chame no WhatsApp para saber os detalhes.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Lançamento Flotatta">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Lançamento · O Boticário</span><h3>Lançamento Flotatta</h3><p>Novidade de perfumaria publicada no perfil da Sabrina. Chegou lançamento, ela mostra por lá — chame no WhatsApp para saber os detalhes.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Lançamento Flotatta">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal d2" data-cat="kit maquiagem">
+        <article class="kit reveal d2" data-cat="kit maquiagem" data-brand="oboticario">
           <div class="kit-img"><img src="assets/muse/media-07.jpg" alt="Batons, máscara e produtos de maquiagem organizados em mesa de beleza"></div>
-          <div class="kit-body"><span class="kit-label">Kit · Destaque do perfil</span><h3>Kit Celebre</h3><p>Kit publicado no @sabrinarevendedora para celebrar — ideal para datas especiais e para montar um presente completo.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit Celebre">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Kit · O Boticário</span><h3>Kit Celebre</h3><p>Kit publicado no @sabrinarevendedora para celebrar — ideal para datas especiais e para montar um presente completo.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit Celebre">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal" data-cat="maquiagem kit">
+        <article class="kit reveal" data-cat="maquiagem kit" data-brand="qdb">
           <div class="kit-img"><img src="assets/muse/media-08.jpg" alt="Batons terracota e dourados, paleta bronze, máscara de cílios e pincéis sobre pedra creme com folhas verdes"></div>
-          <div class="kit-body"><span class="kit-label">Kit · Maquiagem</span><h3>Kit com Máscara de Cílios</h3><p>Kit de maquiagem publicado pela Sabrina, com máscara de cílios entre os itens — para um olhar marcante no dia a dia.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit com Máscara de Cílios">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Kit · Quem disse Berenice?</span><h3>Kit com Máscara de Cílios</h3><p>Kit de maquiagem publicado pela Sabrina, com máscara de cílios entre os itens — para um olhar marcante no dia a dia.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit com Máscara de Cílios">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal d1" data-cat="kit perfume">
+        <article class="kit reveal d1" data-cat="kit perfume" data-brand="eudora">
           <div class="kit-img"><img src="assets/muse/media-09.jpg" alt="Mulher borrifando perfume âmbar no pulso, com gotas douradas da névoa no ar"></div>
           <div class="kit-body"><span class="kit-label">Kit · Eudora</span><h3>Kit Eudora</h3><p>Kit da Eudora publicado no perfil — uma das marcas mais presentes na vitrine da Sabrina, com perfume para borrifar no pulso e no pescoço.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Kit Eudora">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal d2" data-cat="lancamento maquiagem">
+        <article class="kit reveal d2" data-cat="lancamento maquiagem" data-brand="qdb">
           <div class="kit-img"><img src="assets/muse/media-08.jpg" alt="Paleta de sombras bronze e terracota e pincéis de maquiagem sobre pedra creme" style="object-position:center 78%"></div>
-          <div class="kit-body"><span class="kit-label">No perfil</span><h3>Novidades da semana</h3><p>A Sabrina publica as novidades direto no Instagram. Siga o perfil para não perder kits, reposições e lançamentos — e peça pelo WhatsApp.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Novidades da semana">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Novidades · Quem disse Berenice?</span><h3>Novidades da semana</h3><p>A Sabrina publica as novidades direto no Instagram. Siga o perfil para não perder kits, reposições e lançamentos — e peça pelo WhatsApp.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Novidades da semana">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal" data-cat="perfume">
+        <article class="kit reveal" data-cat="perfume" data-brand="oboticario eudora qdb oui">
           <div class="kit-img"><img src="assets/muse/media-10.jpg" alt="Mão segurando frasco de perfume âmbar com tampa dourada, outros frascos sobre a mesa e floresta verde ao fundo"></div>
           <div class="kit-body"><span class="kit-label">Perfumaria · As 4 marcas</span><h3>Perfumes Âmbar da Floresta</h3><p>Os frascos queridinhos de O Boticário, Eudora, Quem disse Berenice? e O.U.I — fragrâncias com presença, para o dia a dia e para presentear.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Perfumes Âmbar da Floresta">Quero esse →</a></div>
         </article>
 
-        <article class="kit reveal d1" data-cat="perfume">
+        <article class="kit reveal d1" data-cat="perfume" data-brand="oui">
           <div class="kit-img"><img src="assets/muse/media-03.jpg" alt="Mulher de olhos fechados sentindo o perfume borrifado no pescoço, em luz dourada com folhagem verde"></div>
-          <div class="kit-body"><span class="kit-label">Perfumaria · Ritual</span><h3>Ritual do Perfume</h3><p>Borrifou no pulso, no pescoço, sentiu a névoa no ar. A Sabrina te ajuda a escolher a fragrância certa para o seu momento.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Ritual do Perfume">Quero esse →</a></div>
+          <div class="kit-body"><span class="kit-label">Perfumaria · O.U.I</span><h3>Ritual do Perfume</h3><p>Borrifou no pulso, no pescoço, sentiu a névoa no ar. A Sabrina te ajuda a escolher a fragrância certa para o seu momento.</p><span class="kit-stock">Disponibilidade a confirmar no WhatsApp</span><a class="btn-quero" href="#" target="_blank" rel="noopener" data-product="Ritual do Perfume">Quero esse →</a></div>
         </article>
 
         <article class="kit reveal d2" data-cat="kit perfume maquiagem">
@@ -832,22 +839,62 @@ footer{font-weight:500}
   if(modeRodando) modeRodando.addEventListener('click', function(){ setVitrineMode('rodando'); });
   if(modeQuadros) modeQuadros.addEventListener('click', function(){ setVitrineMode('quadros'); });
 
-  // Filtro da vitrine — ao filtrar, ela para de rodar e mostra só a categoria
-  var chips = document.querySelectorAll('.chip');
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
-      chip.setAttribute('aria-pressed','true');
-      var f = chip.getAttribute('data-filter');
-      if(track) track.classList.toggle('is-filtered', f !== 'all');
-      document.querySelectorAll('.kit').forEach(function(k){
-        if(k.classList.contains('clone')) return;
-        var cats = (k.getAttribute('data-cat') || '').split(' ');
-        var show = (f === 'all') || cats.indexOf(f) !== -1;
-        k.hidden = !show;
-        if(show){ k.classList.add('in'); }
-      });
+  // Filtro da vitrine — categoria + marca combinados (com Empty State reativo)
+  var activeCat = 'all';
+  var activeBrand = 'all';
+  var catChips = document.querySelectorAll('.chip[data-filter]');
+  var brandChips = document.querySelectorAll('.chip[data-brand-filter]');
+  var emptyMsg = document.getElementById('vitrineEmpty');
+  if(!emptyMsg && carousel){
+    emptyMsg = document.createElement('div');
+    emptyMsg.id = 'vitrineEmpty';
+    emptyMsg.hidden = true;
+    emptyMsg.style.cssText = 'text-align:center;padding:36px 20px;color:var(--muted)';
+    emptyMsg.innerHTML = '<p style="margin:0 0 12px">Nenhum produto encontrado para essa combinação de categoria e marca.</p><button type="button" class="chip" id="resetVitrineFilters">Mostrar tudo</button>';
+    carousel.parentNode.insertBefore(emptyMsg, carousel.nextSibling);
+  }
+
+  function applyVitrineFilters(){
+    var isFiltered = (activeCat !== 'all' || activeBrand !== 'all');
+    if(track) track.classList.toggle('is-filtered', isFiltered);
+    var visibleCount = 0;
+    document.querySelectorAll('.kit').forEach(function(k){
+      if(k.classList.contains('clone')) return;
+      var cats = (k.getAttribute('data-cat') || '').split(' ');
+      var brands = (k.getAttribute('data-brand') || '').split(' ');
+      var matchCat = (activeCat === 'all') || cats.indexOf(activeCat) !== -1;
+      var matchBrand = (activeBrand === 'all') || brands.indexOf(activeBrand) !== -1;
+      var show = matchCat && matchBrand;
+      k.hidden = !show;
+      if(show){ k.classList.add('in'); visibleCount++; }
     });
+    if(emptyMsg) emptyMsg.hidden = visibleCount > 0;
+  }
+
+  catChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      catChips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyVitrineFilters();
+    });
+  });
+
+  brandChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      brandChips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeBrand = chip.getAttribute('data-brand-filter');
+      applyVitrineFilters();
+    });
+  });
+
+  document.getElementById('resetVitrineFilters')?.addEventListener('click', function(){
+    activeCat = 'all';
+    activeBrand = 'all';
+    catChips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    brandChips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-brand-filter') === 'all' ? 'true' : 'false'); });
+    applyVitrineFilters();
   });
 
   // ============================================================
