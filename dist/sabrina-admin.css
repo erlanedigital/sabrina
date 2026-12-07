@@ -1,4 +1,6 @@
-/* Painel Admin Completo — Sabrina Revendedora (Modelo taliamartinsrevenda) */
+/* Painel Admin Completo — Sabrina Revendedora (Layout Sabrina + Funções Talya + Tipografia KCL) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
 .sadm-hidden {
   display: none !important;
   pointer-events: none !important;
@@ -41,6 +43,8 @@
   background: #faf7f2;
   color: #2c221e;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -79,7 +83,8 @@
 .sadm-login-title {
   margin: 0 0 6px;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #2c221e;
 }
 
@@ -182,8 +187,9 @@
 
 .sadm-topbar h2 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .sadm-mobile-tabs {
@@ -233,15 +239,17 @@
 .sadm-kpi small {
   display: block;
   font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: #8a786c;
   margin-bottom: 6px;
 }
 
 .sadm-kpi strong {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #2c221e;
 }
 
@@ -256,7 +264,8 @@
 .sadm-card h3 {
   margin: 0 0 14px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
 .sadm-form-grid {
