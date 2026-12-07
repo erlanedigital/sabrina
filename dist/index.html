@@ -410,22 +410,23 @@ footer{font-weight:500}
 @media(max-width:900px){.kit-track.is-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.kit-track.is-grid{grid-template-columns:1fr}}
 
-/* BOTÃO DA MÚSICA DE FUNDO — discreto, canto inferior esquerdo */
-.music-btn{position:fixed;left:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:999px;cursor:pointer;background:rgba(14,23,16,.52);color:rgba(246,239,225,.94);border:1px solid rgba(246,239,225,.26);box-shadow:0 6px 18px rgba(20,12,4,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"Jost",sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.82;transition:opacity .25s,background .25s,box-shadow .25s,transform .18s ease}
-.music-btn:hover,.music-btn:focus-visible{opacity:1;background:rgba(14,23,16,.72);box-shadow:0 8px 22px rgba(20,12,4,.3)}
-.music-btn svg{width:16px;height:16px;flex:none;color:#eec27f}
-.music-btn .eq{display:none;align-items:flex-end;gap:2px;height:11px}
-.music-btn .eq i{width:2.5px;background:#eec27f;border-radius:2px;animation:eqAnim .5s ease-in-out infinite}
+/* BOTÃO DA MÚSICA DE FUNDO — discreto & harmônico, canto inferior esquerdo */
+.music-btn{position:fixed;left:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:999px;cursor:pointer;background:rgba(44,34,30,.36);color:rgba(250,247,242,.90);border:1px solid rgba(212,175,55,.34);box-shadow:0 4px 14px rgba(44,34,30,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:"Jost",sans-serif;font-size:.60rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;opacity:.68;transition:opacity .28s,background .28s,border-color .28s,box-shadow .28s}
+.music-btn:hover,.music-btn:focus-visible{opacity:1;background:rgba(44,34,30,.72);border-color:rgba(212,175,55,.65);box-shadow:0 8px 22px rgba(44,34,30,.20)}
+.music-btn svg{width:13px;height:13px;flex:none;color:#eec27f}
+.music-btn .eq{display:none;align-items:flex-end;gap:1.5px;height:10px}
+.music-btn .eq i{width:2px;background:#eec27f;border-radius:2px;animation:eqAnim .75s ease-in-out infinite}
 .music-btn .eq i:nth-child(1){height:60%}
 .music-btn .eq i:nth-child(2){height:100%;animation-delay:.18s}
 .music-btn .eq i:nth-child(3){height:45%;animation-delay:.36s}
 .music-btn .eq i:nth-child(4){height:80%;animation-delay:.54s}
-@keyframes eqAnim{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes eqAnim{0%,100%{transform:scaleY(.38)}50%{transform:scaleY(1)}}
 .music-btn.playing .eq{display:inline-flex}
 .music-btn.playing .note-ic{display:none}
-@media(max-width:560px){.music-btn{left:10px;bottom:10px;padding:7px 12px 7px 10px;font-size:.64rem;gap:6px}}
+@media(max-width:560px){.music-btn{left:10px;bottom:10px;padding:5px 10px 5px 9px;font-size:.56rem;gap:5px}}
 @media (prefers-reduced-motion: reduce){.music-btn .eq i{animation:none}}
 </style>
+<link rel="stylesheet" href="sabrina-admin.css" />
 </head>
 <body>
 <div class="progress" id="progressBar" aria-hidden="true"></div>
@@ -435,7 +436,12 @@ footer{font-weight:500}
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#topo">Sabrina <span style="color:var(--rose)">Revendedora</span><small>Beleza multimarcas</small></a>
+    <div class="sadm-brand-wrap">
+      <a class="brand" href="#topo">Sabrina <span style="color:var(--rose)">Revendedora</span><small>Beleza multimarcas</small></a>
+      <button type="button" id="sabrinaAdminTrigger" class="sadm-logo-trigger" aria-label="Painel Administrativo" title="Gestão">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </button>
+    </div>
     <nav class="nav-links" aria-label="Navegação">
       <a href="#marcas">Marcas</a>
       <a href="#vitrine">Vitrine</a>
@@ -989,11 +995,31 @@ footer{font-weight:500}
     return null;
   }
 
+  var TARGET_VOL = 0.20;
+  var fadeRaf = null;
+
+  function fadeVolumeTo(target, ms, onDone){
+    if(fadeRaf) cancelAnimationFrame(fadeRaf);
+    var start = audio.volume;
+    var t0 = performance.now();
+    function step(now){
+      var p = Math.min(1, (now - t0) / ms);
+      audio.volume = Math.max(0, Math.min(1, start + (target - start) * p));
+      if(p < 1){
+        fadeRaf = requestAnimationFrame(step);
+      } else {
+        fadeRaf = null;
+        if(onDone) onDone();
+      }
+    }
+    fadeRaf = requestAnimationFrame(step);
+  }
+
   function syncToVideo(){
     var pos = videoPos();
     if(pos === null || !isFinite(audio.duration) || !audio.duration) return;
     var drift = pos - audio.currentTime;
-    if(Math.abs(drift) > 0.30){
+    if(Math.abs(drift) > 0.65){
       try { audio.currentTime = pos; } catch(e){}
     }
   }
@@ -1002,25 +1028,26 @@ footer{font-weight:500}
     btn.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Desligar a música de fundo' : 'Ligar a música de fundo');
-    label.textContent = on ? 'Música tocando' : 'Ouvir música';
+    label.textContent = on ? 'Música' : 'Som';
   }
 
   function startMusic(){
     if(playing) return;
     syncToVideo();
+    audio.volume = 0.01;
     var p = audio.play();
     if(p && p.then){
-      p.then(function(){ playing = true; wantPlay = true; setBtn(true); })
+      p.then(function(){ playing = true; wantPlay = true; setBtn(true); fadeVolumeTo(TARGET_VOL, 1200); })
        .catch(function(){ playing = false; armAutoStart(); });
     } else {
-      playing = true; wantPlay = true; setBtn(true);
+      playing = true; wantPlay = true; setBtn(true); fadeVolumeTo(TARGET_VOL, 1200);
     }
   }
 
   function stopMusic(){
     playing = false; wantPlay = false;
-    audio.pause();
     setBtn(false);
+    fadeVolumeTo(0, 450, function(){ audio.pause(); });
   }
 
   /* Mantem musica e video presos um no outro (loops sincronizados) */
@@ -1089,5 +1116,6 @@ footer{font-weight:500}
   });
 })();
 </script>
+<script src="sabrina-admin.js" defer></script>
 </body>
 </html>
